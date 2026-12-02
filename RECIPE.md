@@ -42,7 +42,7 @@ else is the shipped `spaces` and `menu` mods as they are.
 
 ## Built from
 
-- `mods/spaces-unread/main.js`: a copy of Herdr 0.1.11's shipped
+- `mods/spaces-unread/main.js`: a copy of Herdr 0.1.18's shipped
   `mods/spaces/main.js` (`cloned_from` in `mod.json`), plus:
   - `menu(w)` opens `spaces-unread-menu` in place of `menu`, same popup
     options and props (`{ tab: "space", target: { id } }`);
@@ -54,7 +54,7 @@ else is the shipped `spaces` and `menu` mods as they are.
     render) and the new one is marked, its entry is removed with `setShared`;
   - in `row()`'s left `on_mouse_down`:
     `if (e.click_count === 2) run("space.rename", { id: w.id });`
-- `mods/spaces-unread-menu/main.js`: a copy of Herdr 0.1.14's shipped
+- `mods/spaces-unread-menu/main.js`: a copy of Herdr 0.1.18's shipped
   `mods/menu/main.js`, plus one item in the `"space"` case,
   `[marked ? "Mark as read" : "Mark as unread", "mark", { id }]`, and a
   `"mark"` branch in `choose()` that rewrites the shared map instead of
@@ -85,9 +85,8 @@ else is the shipped `spaces` and `menu` mods as they are.
   that happens to be open.
 - Only the space popup is replaced. Tab and pane right-clicks still open the
   shipped `menu`, so the copy's other cases are unused.
-- Copies of shipped mods go stale: the list is 0.1.11's `spaces`, the menu is
-  0.1.14's `menu`. To refresh, re-clone the current shipped ones and re-apply
-  the changes listed above.
+- Copies of shipped mods go stale: both are 0.1.18's. To refresh, re-clone the
+  current shipped ones and re-apply the changes listed above.
 - It reads no files outside its folder and reaches the network only as the
   shipped list does (git and `hc`, possibly over ssh on another machine).
 
